@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #1a0f07;
+  --surface: #2a1a0c;
+  --raised: #3a2a18;
+  --border: #4a3a28;
+  --cream: #f5e6c8;
+  --muted: #a89070;
+}
+
+body {
+  background: var(--background);
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-raised shadow-lg shadow-black/40;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-border bg-surface;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-background hover:bg-primary;
+  }
+
+  .btn-ghost {
+    @apply btn border border-border bg-surface text-cream hover:bg-raised;
+  }
+
+  .btn-danger {
+    @apply btn border border-low/40 bg-transparent text-low hover:bg-low/10;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-muted;
+  }
+
+  .text-input {
+    @apply w-full rounded-xl border border-border bg-surface px-4 py-3 text-cream outline-none transition placeholder:text-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/20;
+  }
+
+  .select-input {
+    @apply text-input appearance-none;
+  }
+
+  .chip {
+    @apply cursor-pointer select-none rounded-full border border-border px-3 py-1.5 text-sm font-medium text-muted transition hover:border-primary hover:text-cream;
+  }
+
+  .chip-active {
+    @apply border-accent bg-accent/15 text-accent;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .stat-label {
+    @apply text-xs font-medium uppercase tracking-wide text-muted;
+  }
+
+  .flavor-tag {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider;
+  }
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+/* Range sliders share the espresso styling across browsers. */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--surface);
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--cream);
+  border: 2px solid var(--border);
+  cursor: pointer;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--cream);
+  border: 2px solid var(--border);
+  cursor: pointer;
+}
